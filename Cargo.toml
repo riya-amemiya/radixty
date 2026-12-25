@@ -7,7 +7,18 @@ license = "MIT"
 repository = "https://github.com/riya-amemiya/radixty"
 keywords = ["base64", "base64url", "encode", "decode"]
 categories = ["encoding"]
-exclude = ["/.clusterfuzzlite", "/.github", "/.mergify.yml"]
+exclude = [
+    "/.clusterfuzzlite",
+    "/.github",
+    "/.mergify.yml",
+    "/AGENTS.md",
+    "/CLAUDE.md",
+    "/CODE_OF_CONDUCT.md",
+    "/CONTRIBUTING.md",
+    "/SECURITY.md",
+    "/docs/claude",
+    "/rustfmt.toml",
+]
 
 [dev-dependencies]
 base64 = "=0.23.1"
