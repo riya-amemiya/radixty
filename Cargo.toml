@@ -1,0 +1,22 @@
+[package]
+name = "radixty"
+version = "0.1.0"
+edition = "2024"
+description = "Base64 and base64url encoder and decoder without dependencies"
+license = "MIT"
+repository = "https://github.com/riya-amemiya/radixty"
+keywords = ["base64", "base64url", "encode", "decode"]
+categories = ["encoding"]
+exclude = ["/.clusterfuzzlite", "/.github"]
+
+[dev-dependencies]
+base64 = "=0.23.1"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cast_possible_truncation = "allow"
+missing_errors_doc = "allow"
+
+[[bench]]
+name = "speed"
+harness = false
