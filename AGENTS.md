@@ -38,7 +38,9 @@ cargo +nightly fuzz run encode -- -runs=100000
   byte that are not zero are refused.
 - A valid text takes no branch per group. The check of all letters runs once
   after the loop.
-- Source files carry no comments. Add one only when the maintainer asks for it.
+- The crate and each public item have a doc comment that says what the item does
+  and when it fails or panics, and that of a function shows an example. Source
+  files carry no other comments. Add one only when the maintainer asks for it.
 - Clippy pedantic passes with `-D warnings`. The lints that are off stand in
   `[lints.clippy]` of `Cargo.toml`, and no file adds an `#[allow]`.
 - Code, tests, commits, and documentation are in English. Characters outside
