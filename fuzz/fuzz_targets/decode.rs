@@ -11,7 +11,8 @@ fn unpadded(text: &[u8]) -> &[u8] {
 
 fuzz_target!(|text: &[u8]| {
     if let Ok(bytes) = decode(text) {
-        assert_eq!(unpadded(&encode(&bytes)), unpadded(text));
+        let encoded = encode(&bytes);
+        assert!(text == encoded || text == unpadded(&encoded));
     }
     if let Ok(bytes) = decode_url_safe(text) {
         assert_eq!(encode_url_safe(&bytes), text);

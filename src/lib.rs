@@ -68,7 +68,7 @@ pub fn encode_url_safe(bytes: &[u8]) -> Vec<u8> {
 
 pub fn decode(text: &[u8]) -> Result<Vec<u8>, Error> {
     let text = match text {
-        [rest @ .., b'=', b'='] | [rest @ .., b'='] => rest,
+        [rest @ .., b'=', b'='] | [rest @ .., b'='] if text.len().is_multiple_of(4) => rest,
         _ => text,
     };
     decode_with(text, &STANDARD_VALUES)
@@ -118,8 +118,10 @@ fn encode_with(
 
 fn decode_with(text: &[u8], values: &[u8; 256]) -> Result<Vec<u8>, Error> {
     let (quads, rest) = text.as_chunks::<4>();
-    if rest.len() == 1 {
-        return Err(Error::Length);
+    match *rest {
+        [b'='] => return Err(invalid(text, values)),
+        [_] => return Err(Error::Length),
+        _ => {}
     }
     let mut bytes = Vec::with_capacity(quads.len() * 3 + 2);
     let mut seen = 0;

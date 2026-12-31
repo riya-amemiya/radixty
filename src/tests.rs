@@ -121,8 +121,24 @@ fn padding_alone_is_rejected() {
 }
 
 #[test]
+fn padding_that_does_not_fill_the_last_group_is_rejected() {
+    assert_eq!(decode(b"="), Err(Error::Padding));
+    assert_eq!(decode(b"=="), Err(Error::Padding));
+    assert_eq!(decode(b"Zg="), Err(Error::Padding));
+    assert_eq!(decode(b"Zm8=="), Err(Error::Padding));
+    assert_eq!(decode(b"Zm9v="), Err(Error::Padding));
+    assert_eq!(decode(b"Zm9v=="), Err(Error::Padding));
+}
+
+#[test]
+fn character_outside_the_alphabet_is_reported_before_surplus_padding() {
+    assert_eq!(decode(b"Zm9!="), Err(Error::Byte(b'!')));
+}
+
+#[test]
 fn url_safe_decoding_rejects_padding() {
     assert_eq!(decode_url_safe(b"ZmxhZ3t4fQ=="), Err(Error::Padding));
+    assert_eq!(decode_url_safe(b"Zm9v="), Err(Error::Padding));
 }
 
 #[test]
