@@ -30,7 +30,7 @@ fn main() {
 | `decode`          | Decodes text with `+` and `/`, with or without the `=` of the last group                       |
 | `encode_url_safe` | Encodes bytes with `-` and `_`, without padding                                                |
 | `decode_url_safe` | Decodes text with `-` and `_`, without padding                                                 |
-| `Error`           | `Byte` for a character outside the alphabet, `Padding` for an `=` before the end, `Length` for 1 character after the groups of 4, and `TrailingBits` for bits after the last byte that are not zero |
+| `Error`           | `Byte` for a character outside the alphabet, `Padding` for an `=` that is not part of the padding of the last group, `Length` for 1 character after the groups of 4, and `TrailingBits` for bits after the last byte that are not zero |
 
 Both decoders refuse bits after the last byte that are not zero, and they report the first character outside the alphabet. [docs/architecture.md](https://github.com/riya-amemiya/radixty/blob/main/docs/architecture.md) explains the tables and the checks.
 
